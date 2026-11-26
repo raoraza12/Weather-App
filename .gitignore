@@ -1,0 +1,5 @@
+# Secrets / local config - never commit real keys
+.env
+.env.local
+.env.production
+config.js

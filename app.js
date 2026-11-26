@@ -2,7 +2,11 @@
    WEATHER 3D • ATMOSPHERIC BENTO LOGIC & 3D SIMULATION
    ========================================================= */
 
-const API_KEY = "1a2d648d4d92465cadb123919241911";
+// SECURITY: no API key is stored in this repo. Supply your own WeatherAPI
+// key at deploy time by defining window.WEATHER_API_KEY before this script
+// loads — e.g. copy config.example.js to config.js (git-ignored) and include
+// it in index.html, or inject it from your hosting provider. See .env.example.
+const API_KEY = (typeof window !== "undefined" && window.WEATHER_API_KEY) || "";
 let currentForecastData = null;
 let isCelsius = true;
 
@@ -61,6 +65,12 @@ async function fetchWeather(city) {
 
   hideError();
   setLoadingState(true);
+
+  if (!API_KEY) {
+    showError("Weather API key is not configured. Add it via config.js (see .env.example).");
+    setLoadingState(false);
+    return;
+  }
 
   try {
     const url = `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${encodeURIComponent(city.trim())}&days=3&aqi=yes`;
